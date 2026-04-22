@@ -1,0 +1,46 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    gap: 2rem;
+    background-image: url(wallpaper1.png);
+    overflow: auto;
+}
+.carta {
+    text-align: center;
+    width: 80vw;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(5px);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.3);;
+}
+h1 {
+    color: #d81b60;
+}
+p {
+    text-align: justify;
+    color: #444;
+}
+.regresar {
+    background-color: red;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    width: 80vw;
+    text-align: center;
+}
+a {
+    text-decoration: none;
+    color: white;
+}

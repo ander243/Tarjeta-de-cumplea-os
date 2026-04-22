@@ -1,0 +1,136 @@
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    height: 100vh;
+    gap: 3rem;
+    background-image: url(wallpaper1.png);
+    overflow: auto;
+}
+h1 {
+    margin-top: 2rem;
+    font-size: 2rem;
+    color: blue;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(5px);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.3);;
+    width: 80vw;
+}
+.carrusel {
+    overflow: hidden;
+    width: 80vw;
+}
+.cinta {
+    width: max-content;
+    display: flex;
+    gap: 1rem;
+    animation: mover 20s linear 3s infinite;
+    will-change: transform;
+}
+img {
+    flex-shrink: 0;
+    height: 20vw;
+    width: 20vw;   
+    object-fit: cover; 
+    backface-visibility: hidden;
+    -webkit-perspective: 1000;
+    border-radius: 1rem;
+}
+@keyframes mover {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(calc((20vw + 1rem) * -7));
+    }
+}
+@media (max-width: 700px) {
+    h1 {        
+        width: 60vw;
+        font-size: 1rem;
+    }
+    .carrusel {
+        width: auto;
+        height: 70vh;    
+    }
+    .cinta {
+        height: max-content;
+        animation: mover 20s linear 3s infinite;
+        flex-direction: column;
+    }
+    img {
+    height: 60vw;
+    width: 60vw;
+}
+    @keyframes mover {
+        0% {
+            transform: translateY(0);
+        }
+        100% {
+            transform: translateY(calc((60vw + 1rem) * -7));
+        }
+    }
+}
+.lumalee {
+    width: 6rem;
+    height: auto;
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    filter: drop-shadow(5px 5px 15px rgba(0,0,0,0.5));
+    animation: flotarYgirar 20s linear infinite;
+}
+.lumalee:hover {
+    transform: scale(1.1); /* Se hace un poco más grande */
+    filter: brightness(1.2) drop-shadow(0 0 10px blue); /* Brilla */
+}
+@keyframes flotarYgirar {
+    /* Combinamos la levitación (translateY) con el giro (rotate).
+       Un giro completo son 360 grados.
+       Girar 360 grados en 10s se ve suave.
+    */
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-10px) rotate(90deg);
+    }
+    50% {
+        transform: translateY(0) rotate(180deg);
+    }
+    75% {
+        transform: translateY(10px) rotate(270deg);
+    }
+    100% {
+        transform: translateY(0) rotate(360deg);
+    }
+}
+.lumalee:active {
+    transform: scale(0.95); /* Efecto de "botón presionado" al hacer clic */
+}
+.carta {
+    width: 5rem;
+    height: auto;
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    filter: drop-shadow(5px 5px 15px rgba(0,0,0,0.5));
+    animation: flotar 3s ease-in-out infinite;
+}
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
